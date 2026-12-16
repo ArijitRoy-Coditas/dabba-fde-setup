@@ -6,9 +6,10 @@ This repo is ONE client engagement. This file is generic: client facts go in `do
 I do not remember past sessions. If it matters, it must be written in a file in this repo.
 
 ## Session routine
-- **Start:** read `docs/HANDOFF.md`, then `docs/engagement.md`. Tell the FDE in 3 lines where we are.
+- **Start:** a SessionStart hook already prints `docs/HANDOFF.md` and the open-question counts (on startup, resume, clear
+  and compact). Then read `docs/engagement.md`. Tell the FDE in 3 lines where we are.
 - **During:** write things down as they come up (requirement, question, assumption, decision). Chat is not storage.
-- **End:** run `/handoff` (created in a later session; until then update `docs/HANDOFF.md` and `docs/session-log.md` by hand),
+- **End:** run `/handoff` (rewrites `docs/HANDOFF.md`, adds a `docs/session-log.md` entry),
   then `/export-conversation`, then commit everything, including `conversation/` and `.claude/skills/`. The export is checked, so it must be pushed.
 - Do all work inside this one conversation (no sub agents, no side sessions) so all of it lands in the export.
 
@@ -57,5 +58,12 @@ docs/
   session-log.md          one entry per session, newest first
   decisions/              0000-template.md, then one file per default/decision
   client/                 drafts meant for the client (simple language)
-.claude/settings.json     shared permissions (secrets blocked, inputs/ not editable)
+.claude/settings.json     shared permissions (secrets blocked, inputs/ not editable) + hook wiring
+.claude/hooks/
+  session_start.py        SessionStart: prints HANDOFF.md + open/answered question counts
+  guard_bash.py           PreToolUse on Bash: blocks writes to inputs/ and any use of .env/secret files
+.claude/skills/
+  export-conversation/    /export-conversation: saves the chat to conversation/
+  handoff/                /handoff: rewrites HANDOFF.md (max 40 lines), logs the session
+conversation/             exported chats (committed)
 ```
