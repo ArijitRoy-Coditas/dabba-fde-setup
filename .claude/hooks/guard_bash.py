@@ -54,7 +54,7 @@ def check_inputs(cmd):
         block("redirect into inputs/. inputs/ is read-only evidence.")
 
     in_inputs = False  # set by `cd inputs` so later relative paths count as inputs/
-    for seg in re.split(r"[;&|\n]+", cmd):
+    for seg in re.split(r"[;|\n]+|(?<!>)&(?!>)", cmd):  # keep 2>&1 and &> intact
         try:
             tokens = shlex.split(seg)
         except ValueError:
@@ -70,6 +70,12 @@ def check_inputs(cmd):
             continue
         if not (in_inputs or any(touches_inputs(t) for t in tokens)):
             continue
+
+        # After `cd inputs`, a redirect to a relative file lands in inputs/
+        if in_inputs:
+            for target in re.findall(r">>?\s*([^\s;|&<>]+)", seg):
+                if not target.startswith(("/", "..")) or touches_inputs(target):
+                    block("redirect after `cd inputs`. inputs/ is read-only evidence.")
 
         why = f"'{name}' on inputs/. inputs/ is read-only evidence (cat, grep, ls are fine)."
         if name not in READ_ONLY:
