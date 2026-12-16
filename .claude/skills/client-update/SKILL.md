@@ -28,5 +28,11 @@ A draft for the FDE to send. I never send. No sub agents. Rule 6 applies: simple
 - No prices, promises, designs or solutions. Rule 5 still holds before scope is agreed.
 - Check: `wc -w` on the file.
 
-## 4. Finish
-Tell the FDE the path, the word count, and how many open questions were held back. Give a private map (chat only, not in the file): note question number to `Q-` id, so answers can be filed. Remind them the FDE sends it.
+## 4. Save the question map (a file, never chat only)
+Write `docs/question-maps/<draft-file-name-without-.md>-map.md`, e.g. `docs/question-maps/2026-12-17-update-map.md` (format: copy the existing one). It is internal and never goes to the client.
+It holds: the draft path, who it goes to, a `Sent:` line for the FDE to fill, and a table `| # | Q-id | Asked of | What the draft asks (short) |`, one row per numbered question in the draft.
+Answers come back in a later session, and chat is not storage: without this file nobody can tell which Q row an answer closes.
+Then run `python3 .claude/skills/requirements-skeptic/check.py`: it fails on internal IDs in the draft, a missing map, or numbers that do not match.
+
+## 5. Finish
+Tell the FDE the draft path, the map path, the word count, and how many open questions were held back. Remind them the FDE sends it, and fills the `Sent:` line in the map when they do.

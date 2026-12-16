@@ -40,7 +40,8 @@ R-xxx to R-xxx · Q-xxx to Q-xxx · A-xxx · glossary: n terms · stakeholders: 
 ## Rules
 - **Confidence:** `HIGH` (only one sensible reading) · `MED` (likely, context helps) · `LOW` (a guess). Give the clue: a nearby word, a repeat of the term, the topic.
 - **Quotes:** verbatim as transcribed, fix in square brackets: `"we send the [invoice] at month end"`.
-- **Requirement rows:** columns are in `docs/requirements.md`. Source cell: `inputs/<file> @ mm:ss` (calls), page or section (documents), sent date (emails), `docs/fde-notes/<file> @ point N` (FDE notes, status at most INFERRED).
+- **Requirement rows:** columns are in `docs/requirements.md`. Source cell: `inputs/<file> @ <timestamp>` for calls, copied exactly as written in the file (`00:03:21` if the file has hours) and listing every timestamp the row relies on, also the line with the question being answered; page or section (documents); sent date (emails); `docs/fde-notes/<file> @ point N` (FDE notes, status at most INFERRED).
+  Quotes: word for word at the cited time. `check.py` tests this.
 - **Stakeholder row:** columns are in `docs/stakeholders.md`. Source: where we first heard them.
 - **Glossary row:** `| Term | Meaning (plain language) | Source |`. The client's term, not ours.
 - **Q and A rows:** see `.claude/skills/clarify/formats.md`.

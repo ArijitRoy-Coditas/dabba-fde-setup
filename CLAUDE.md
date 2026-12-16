@@ -13,6 +13,11 @@ I do not remember past sessions. If it matters, it must be written in a file in 
   then `/export-conversation`, then the FDE commits and pushes everything (I commit only when asked), including `conversation/` and `.claude/skills/`. The export is checked, so it must be pushed.
 - **Flow:** `/intake` each input and each FDE note, `/clarify` for one-off questions, `/client-update` to draft the ask,
   `/decision` when we take a default or scope changes. Skills are generic; client facts stay in `docs/`.
+- **Raw files:** a docx, pdf or vtt in `inputs/` is turned into text by `/intake` step 0 (`.claude/skills/intake/convert.py`),
+  never by hand. The text copy goes in `docs/intake/`; sources still cite the original.
+- **Check:** `python3 .claude/skills/requirements-skeptic/check.py` does the mechanical work (links both ways, priorities, quotes
+  verbatim and at the cited time, leaked IDs in drafts, counts). Run it at the end of `/intake`, at the start of every reviewer,
+  after `/client-update` and before `/handoff`. Fix or log every ERROR before moving on.
 - **Review (findings only, never fix while reviewing, the FDE decides what to fix after; reports go to `docs/reviews/`):**
   - `/requirements-skeptic`: after each `/intake` and before asking for scope sign-off; `setup` to review CLAUDE.md and the skills.
   - `/scenario-tester`: before scope sign-off, and whenever a new flow or rule is added; finds the bad days we have no answer for.
@@ -22,8 +27,10 @@ I do not remember past sessions. If it matters, it must be written in a file in 
 
 ## Rules
 1. **Every requirement has a source.** Two kinds of source:
-   - Client material in `inputs/`: cite `inputs/<file> @ <timestamp>`: `mm:ss` for calls/audio,
-     page or section for documents, sent date for emails. `inputs/` holds only what came from the client.
+   - Client material in `inputs/`: cite `inputs/<file> @ <timestamp>`. Write the timestamp exactly as it is written in the file
+     (`hh:mm:ss` if the file has hours), so a search for it finds the line. List every timestamp the row relies on, including the
+     line with the question the client was answering. Page or section for documents, sent date for emails.
+     `inputs/` holds only what came from the client.
    - What the FDE relays (a live call, a chat, a hallway talk): the FDE saves it in `docs/fde-notes/YYYY-MM-DD-<topic>.md`,
      headed "FDE notes, not verbatim". Cite `docs/fde-notes/<file> @ point N`. These are not the client's words,
      so anything resting on them is at most `INFERRED` (rule 2).
@@ -36,8 +43,13 @@ I do not remember past sessions. If it matters, it must be written in a file in 
 3. **Unclear means ask, not decide.** Add it to `docs/open-questions.md` with WHO on the client side
    should answer (a name or role from `stakeholders.md`). Keep working on the parts that are clear.
    If two sources disagree, log both and the conflict. Do not pick one.
+   One ask per question row. A second thing to ask is a new row, also when a reviewer finds it.
 4. **Blocked? Take an easy-to-change default.** Record it as `docs/decisions/NNNN-title.md`: what blocked us,
    the default, how to reverse it, who confirms. Still log the open question.
+   Two steps, kept apart: a default is only *proposed* as an A row (with its question) and becomes a D record when we actually
+   proceed on it. Many questions have no sensible default (a date, who signs off, a price): write `none: reason` and leave it open.
+   Propose a default only where we would otherwise be blocked. An A row that would reverse a CONFIRMED requirement says so,
+   in the A row and in that R row.
 5. **Scope first. No solution, design or code until the FDE says the scope is agreed.** Before that I only do
    analysis, questions, requirements and summaries. When agreed, the FDE sets `Scope status: AGREED (date)`
    in `docs/engagement.md` (it has a sign-off checklist). Scope changes after that are logged as decisions.
@@ -75,17 +87,19 @@ docs/
   fde-notes/              what the FDE relays, one file per talk: YYYY-MM-DD-<topic>.md, "FDE notes, not verbatim", max INFERRED
   intake/                 one note per input file or FDE note: transcription fixes, who said what, findings
   client/                 drafts meant for the client (simple language)
+  question-maps/          one file per client draft: draft question number to Q-id. Internal, so answers can be filed later
   reviews/                findings from the four reviewer skills, one dated file per run (never overwritten)
 .claude/settings.json     shared permissions (secrets blocked, inputs/ not editable) + hook wiring
 .claude/hooks/
   session_start.py        SessionStart: prints HANDOFF.md + open/answered question counts
-  guard_bash.py           PreToolUse on Bash: blocks writes to inputs/ and any use of .env/secret files
+  guard_bash.py           PreToolUse on Bash: blocks writes to inputs/ (reads are fine) and any use of .env/secret files
+  test_guard_bash.py      allowed and blocked command lists for the guard. Run after changing it
 .claude/skills/
-  intake/                 /intake <file>: raw input -> transcription fixes, stakeholders, requirements, ranked questions, glossary. No solutions
+  intake/                 /intake <file>: raw input -> transcription fixes, stakeholders, requirements, ranked questions, glossary. No solutions. Holds convert.py (docx, pdf, vtt to text)
   clarify/                /clarify: one open question + who answers + what it blocks + default if no answer
   decision/               /decision: ADR in docs/decisions/ (context, options, chosen, consequences, which Q can change it)
-  client-update/          /client-update: short plain-language draft for the client in docs/client/
-  requirements-skeptic/   /requirements-skeptic [setup]: no source, fake CONFIRMED, hidden assumptions, missed contradictions, solutions posing as needs. Holds findings-format.md shared by all four reviewers
+  client-update/          /client-update: short plain-language draft for the client in docs/client/, plus its question map in docs/question-maps/
+  requirements-skeptic/   /requirements-skeptic [setup]: no source, fake CONFIRMED, hidden assumptions, missed contradictions, solutions posing as needs. Holds findings-format.md shared by all four reviewers, and check.py (the mechanical checks) with test_check.py
   scenario-tester/        /scenario-tester: bad days (sick, supply out, no network, late change, offer misuse, blame) against our docs; lists what has no answer
   money-auditor/          /money-auditor: money in vs out, who pays for refunds and compensation, payouts vs delivery
   client-reader/          /client-reader: reads a client draft as a busy non-technical founder; jargon, unclear asks, leaks

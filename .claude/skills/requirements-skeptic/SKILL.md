@@ -13,6 +13,9 @@ Argument: none = review the engagement docs. `setup` = review the way we work (l
 `docs/intake/*`, and every file in `inputs/` or `docs/fde-notes/` that a row cites. List them with line counts. No real rows yet: say so, and review only the structure (columns, rules).
 
 ## 2. Checks (run all; one finding per problem)
+First run `python3 .claude/skills/requirements-skeptic/check.py`. It covers the mechanical part of checks 1, 2 (quote word for word, at the cited time, FDE-note sources), 3, 7 and 9
+(links, priority, If no answer, Ask, closed rows, ids, counts). Take its ERRORs and WARNs as findings (cite the line), then spend your effort on what it cannot judge:
+is a CONFIRMED row really the client's statement, hidden assumptions, missed contradictions, solutions posing as needs, missing topics.
 1. **No source.** R row with an empty or vague source (no file, or no timestamp, page or sent date). An `ASSUMPTION` row is allowed `none: our guess, A-xxx`, but then the A row must exist. Source that points to a file or time that does not exist: open it and look.
 2. **CONFIRMED that is not.** Open the cited source at the cited time. Is the quote there, word for word? Did the client say it, or did we? Is it a client statement or a question they asked? Was it said by someone who does not decide this (`stakeholders.md`)? Is the Actor the person who needs it, or just the speaker?
    A "yes" to a leading question, or a number said in passing, is `INFERRED` at best.

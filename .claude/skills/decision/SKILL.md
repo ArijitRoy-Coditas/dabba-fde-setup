@@ -6,6 +6,7 @@ description: Write a decision record (ADR) in docs/decisions/ with context, opti
 # Decision
 
 One decision, one file. No sub agents.
+An A row (`assumptions.md`) only proposes a default. A D record is written when we actually proceed on it; then say in the A row "taken as D-NNNN". A question with `none: reason` has no default, so no D record comes from it.
 
 ## 1. Check before writing
 - `Scope status` in `docs/engagement.md`.

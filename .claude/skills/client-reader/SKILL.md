@@ -19,7 +19,7 @@ Read the draft once, top to bottom, as that person, and note where they stall. T
 
 ## 3. Checks (run all)
 1. **Jargon.** Any word a non-engineer would stop at (API, integration, backend, schema, workflow, pipeline, stakeholder, scope, requirement, assumption, MVP, edge case, SLA, onboarding flow, and similar), and any of our own words. Does the client use this word themselves (`glossary.md`)? If yes, fine.
-2. **Internal leaks.** `grep -nE '\b[RQAD]-[0-9]{3,4}\b'` for IDs, plus `CONFIRMED`, `INFERRED`, `ASSUMPTION`, file names, `inputs/`, "rule 5", dates in our format where the client uses another.
+2. **Internal leaks.** `check.py` already greps IDs, `CONFIRMED`, `INFERRED`, `ASSUMPTION`, file names, `inputs/` and "rule 5" in every draft: cite its `client` lines. You add dates in our format where the client uses another. The question map lives in `docs/question-maps/`, not in `docs/client/`, so it is not part of the draft.
 3. **Unclear asks.** For each question: Who is being asked (by name)? What exactly, in one sentence, answerable in a line or with yes or no? By when? Why do we ask (one line)? Two questions stuck in one. A question that needs them to know how it works inside. "Please clarify" with no thing to clarify. A person asked something outside their role (`stakeholders.md`).
 4. **Needs an engineer.** Anything the reader would need a technical person to explain or decide, including questions that sound like a choice between technical options.
 5. **Length and shape.** Over about 250 words (`wc -w`), long sentences (over about 15 words), a paragraph where a bullet would do, a table (does not read on a phone), the ask buried below the fold.

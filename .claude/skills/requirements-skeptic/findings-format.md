@@ -7,6 +7,9 @@ The reviewer lists findings. It does not fix anything. The FDE decides what to f
 - The author of the files is this same conversation, so memory is not trusted. Read every file again from disk
   (`Read` or `cat`) at the start of the review. Chat memory is not evidence.
 - Start the report with the list of files read and their line counts. A file not read is not reviewed.
+- **Run `python3 .claude/skills/requirements-skeptic/check.py` first** and keep its output. It already does the mechanical work (links both ways, priority
+  against Blocks, quotes word for word and at the cited time, ids, leaks in drafts, counts). Cite its lines as evidence (`check.py: <line>`), do not redo
+  them by hand, and spend the review on what a script cannot judge. A fact from the script is not "looked fine": say what it checked in "Checked and clean".
 - Try to break the work, not to approve it. Assume the author made mistakes and look for them.
 - Every finding needs a verbatim quote from a file read in this run, with `file:line`. No quote, no finding.
 - If a check finds nothing, say so in "Checked and clean". Never write "looks fine" without saying what was checked.
@@ -45,7 +48,8 @@ HIGH n · MED n · LOW n. Nothing was fixed. Tell me which to fix.
   These are not project IDs. Cite them only inside the same report and in `docs/HANDOFF.md`, as the report name plus the ID.
 - **Severity:** `HIGH` we could build, say or promise something wrong · `MED` a gap or weak spot that will cost time · `LOW` tidy-up.
 - **Where:** `file:line`, or `file` plus the row ID.
-- **Next:** for client material, the question and who answers it. For setup files (CLAUDE.md, skills, hooks), the smallest fix to consider.
+- **Next:** for client material, the question and who answers it. A question that is not asked yet becomes a NEW Q row (`/clarify`, one ask per row),
+  never an "Also:" part added to an existing row. For setup files (CLAUDE.md, skills, hooks), the smallest fix to consider.
 - Rank HIGH first. Group nothing: one problem, one row.
 
 ## Chat summary (after writing the report)

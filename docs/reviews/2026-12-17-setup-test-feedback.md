@@ -28,5 +28,22 @@ Effort: S = a line or two · M = an hour · L = a day. "Value" is my view.
 - Separating the converted copy (`transcript.md`) from the intake note kept sources pointing at the original.
 
 ## Decisions on suggestions
+Decided 2026-12-17 (session 7). The FDE picked S-8, S-5, S-2, S-1, S-3, S-4, S-6 and the map part of S-9. The rest is backlog.
+
 | ID | Decision (DO / DO NOT / LATER) | Note |
 |----|--------------------------------|------|
+| S-1 | DO (done) | `.claude/skills/intake/convert.py`: docx, pdf, vtt, srt, txt, md, eml. Prints what it could not carry over (tables, comments, images, scanned pages). `/intake` step 0 and a line in CLAUDE.md. Tested on the Dabba docx: body identical to the hand-made copy. Also tested on a generated pdf and a vtt. Not covered: xlsx, pptx, scanned pdf (it stops and says so). |
+| S-2 | DO (done) | `guard_bash.py` rewritten: parses quotes and redirects, resolves real paths, follows `cd`, blocks writes to `inputs/` only. `unzip -p/-l`, `pdftotext`, greps with `inputs/` in the pattern now pass. Unknown interpreters (python and others) with an inputs path or text still fail closed. Our two scripts are allowed by path. `test_guard_bash.py`: 35 allowed, 47 blocked. |
+| S-3 | DO (done) | CLAUDE.md rule 1, `/intake` and `intake/formats.md`: timestamp as written in the file, list every one the row relies on. The 31 old R rows keep `mm:ss` (`check.py` matches on seconds and reports them as INFO). `check.py` shows 3 R rows that miss a timestamp they rely on (R-008, R-023, R-030). |
+| S-4 | DO (done) | P2 = one or two requirements. In `clarify/formats.md`, `clarify/SKILL.md`, the `open-questions.md` header. `check.py` tests it: 0 mismatches in the current rows. |
+| S-5 | DO (done) | "If no answer" may be `none: reason`; propose a default only where blocked; A row = proposal, D record = only when we proceed (CLAUDE.md rule 4, `clarify`, `decision`). An A row that reverses a CONFIRMED row must say so in that R row. Not done: A-004 and A-016 were not changed. |
+| S-6 | DO (done) | One ask per row: CLAUDE.md rule 3, `clarify`, `intake`, `findings-format.md` (a reviewer's new question is a new Q row). `check.py` warns on rows with more than one question mark or an "Also:" part: 27 of the 41 rows. Not done: splitting those rows (it creates new IDs; FDE decides). |
+| S-7 | LATER | Backlog. |
+| S-8 | DO (done) | `.claude/skills/requirements-skeptic/check.py` plus `test_check.py` (a clean project and 21 injected faults, all caught). Called from `/intake`, `/clarify`, `/client-update`, `/handoff` and all four reviewers (`findings-format.md`). Checks: table structure, links both ways, priority, If no answer, Ask, one ask per row, sources, quotes word for word and at the cited time, closed rows, client drafts (leaked ids, length, tables, placeholders), question maps, ids with no row, decisions, counts, scope. |
+| S-9 | DO (map only) | The map is a file: `docs/question-maps/<draft-name>-map.md`, made in `/client-update` step 4, checked by `check.py`. First one: `2026-12-17-update-map.md`. I did not use `docs/client/.internal/`: that sits inside the folder `/client-reader` reads. LATER: ranking rule among P1s, template for several recipients. |
+| S-10 | LATER | Backlog. |
+| S-11 | LATER | Backlog. |
+| S-12 | LATER | Backlog. |
+| S-13 | LATER | Backlog. |
+| S-14 | LATER | Backlog. |
+| S-15 | LATER | Backlog. |
