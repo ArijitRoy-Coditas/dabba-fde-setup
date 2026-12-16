@@ -11,6 +11,8 @@ I do not remember past sessions. If it matters, it must be written in a file in 
 - **During:** write things down as they come up (requirement, question, assumption, decision). Chat is not storage.
 - **End:** run `/handoff` (rewrites `docs/HANDOFF.md`, adds a `docs/session-log.md` entry),
   then `/export-conversation`, then commit everything, including `conversation/` and `.claude/skills/`. The export is checked, so it must be pushed.
+- **Flow:** `/intake` each input, `/clarify` for one-off questions, `/client-update` to draft the ask,
+  `/decision` when we take a default or scope changes. Skills are generic; client facts stay in `docs/`.
 - Do all work inside this one conversation (no sub agents, no side sessions) so all of it lands in the export.
 
 ## Rules
@@ -57,12 +59,17 @@ docs/
   glossary.md             client's words, explained in plain language
   session-log.md          one entry per session, newest first
   decisions/              0000-template.md, then one file per default/decision
+  intake/                 one note per input file: transcription fixes, who said what, findings
   client/                 drafts meant for the client (simple language)
 .claude/settings.json     shared permissions (secrets blocked, inputs/ not editable) + hook wiring
 .claude/hooks/
   session_start.py        SessionStart: prints HANDOFF.md + open/answered question counts
   guard_bash.py           PreToolUse on Bash: blocks writes to inputs/ and any use of .env/secret files
 .claude/skills/
+  intake/                 /intake <file>: raw input -> transcription fixes, stakeholders, requirements, ranked questions, glossary. No solutions
+  clarify/                /clarify: one open question + who answers + what it blocks + default if no answer
+  decision/               /decision: ADR in docs/decisions/ (context, options, chosen, consequences, which Q can change it)
+  client-update/          /client-update: short plain-language draft for the client in docs/client/
   export-conversation/    /export-conversation: saves the chat to conversation/
   handoff/                /handoff: rewrites HANDOFF.md (max 40 lines), logs the session
 conversation/             exported chats (committed)
