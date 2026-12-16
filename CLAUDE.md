@@ -8,7 +8,9 @@ I do not remember past sessions. If it matters, it must be written in a file in 
 ## Session routine
 - **Start:** read `docs/HANDOFF.md`, then `docs/engagement.md`. Tell the FDE in 3 lines where we are.
 - **During:** write things down as they come up (requirement, question, assumption, decision). Chat is not storage.
-- **End:** run `/handoff` (created in a later session; until then update `docs/HANDOFF.md` and `docs/session-log.md` by hand).
+- **End:** run `/handoff` (created in a later session; until then update `docs/HANDOFF.md` and `docs/session-log.md` by hand),
+  then `/export-conversation`, then commit everything, including `conversation/` and `.claude/skills/`. The export is checked, so it must be pushed.
+- Do all work inside this one conversation (no sub agents, no side sessions) so all of it lands in the export.
 
 ## Rules
 1. **Every requirement has a source.** Cite as `inputs/<file> @ <timestamp>`: `mm:ss` for calls/audio,
