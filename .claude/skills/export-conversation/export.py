@@ -2,7 +2,9 @@
 """Export the current Claude Code session transcript to conversation/conversationN.txt."""
 import json, os, re, glob, sys
 
-cwd = os.getcwd()
+# project root, not the shell's current directory (it can drift into a subfolder)
+cwd = os.environ.get('CLAUDE_PROJECT_DIR') or os.path.abspath(
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 slug = re.sub(r'[^A-Za-z0-9]', '-', cwd)
 proj = os.path.expanduser(f'~/.claude/projects/{slug}')
 files = glob.glob(os.path.join(proj, '*.jsonl'))

@@ -16,7 +16,7 @@ A draft for the FDE to send. I never send. No sub agents. Rule 6 applies: simple
 |---------|---------|
 | What we heard | 3 to 6 bullets, the client's own words where possible. Only CONFIRMED items. |
 | What we guessed | The assumptions that matter, as "We are guessing that...". Ask them to correct us. |
-| Our questions | OPEN questions, ranked P1 first. Each: the person's name, the question, one line on why we ask. |
+| Our questions | OPEN questions, ranked P1 first, at most 5 per update (the rest wait for the next one). Each: the person's name, the question, one line on why we ask. |
 | What we suggest next | One next step in the engagement (a short call, a document to share). Not a solution. |
 
 ## 3. Style (check before finishing)
@@ -29,4 +29,4 @@ A draft for the FDE to send. I never send. No sub agents. Rule 6 applies: simple
 - Check: `wc -w` on the file.
 
 ## 4. Finish
-Tell the FDE the path and word count. Give a private map (chat only, not in the file): note question number to `Q-` id, so answers can be filed. Remind them the FDE sends it.
+Tell the FDE the path, the word count, and how many open questions were held back. Give a private map (chat only, not in the file): note question number to `Q-` id, so answers can be filed. Remind them the FDE sends it.

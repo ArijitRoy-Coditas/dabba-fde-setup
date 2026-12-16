@@ -10,6 +10,7 @@ Run this before closing a session. Do not use sub agents. Do not commit.
 ## 1. Gather (read, do not guess)
 - `docs/HANDOFF.md`, `docs/engagement.md` (scope status), `docs/open-questions.md`,
   `docs/requirements.md`, `docs/assumptions.md`, `docs/decisions/`, top of `docs/session-log.md`.
+- The latest report of each reviewer in `docs/reviews/`: findings whose "Decisions on findings" row is empty or `DEFERRED` are still open.
 - This conversation, and `git status --short` / `git diff --stat` for what changed.
 - Today's date: run `date +%F`. Do not invent dates, names, numbers or IDs.
 
@@ -36,6 +37,7 @@ It is current state only, not history (history goes in the session log). Use the
 
 - Cite IDs (`R-`, `Q-`, `D-`, `A-`) instead of repeating their content.
 - Keep still-true known gaps as one line each under "Where we are". Drop anything resolved.
+- Open review findings: say how many HIGH and MED are open and which report holds them, under "Where we are" (and a Next step if a HIGH is open).
 - If something is empty, write `none`.
 - Check with `wc -l docs/HANDOFF.md`. If over 40, trim. Do not finish while over.
 

@@ -20,4 +20,4 @@
 `| ID | Assumption | Why we assumed it | Risk if wrong | Validate with | Status |`
 
 - **Why we assumed it:** "No answer yet to Q-xxx" plus the reasoning. Not client evidence.
-- **Validate with:** the same person as the Q row. **Status:** `UNVERIFIED`.
+- **Validate with:** the same person as the Q row. **Status:** `UNVERIFIED`, later `VALIDATED` or `DROPPED` plus date (`/intake` step 7 does this).

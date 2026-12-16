@@ -19,9 +19,9 @@ One decision, one file. No sub agents.
 - Follow `template.md` (same sections as `0000-template.md`). Fill every section; no section left as placeholder.
 - **Options:** at least two, each with good and bad. The easiest to change usually wins when we are only defaulting.
 - **Can be changed by:** the Q-id whose answer may overturn it. No Q exists: run `/clarify` first, then link it.
-- **Source:** `inputs/<file> @ <timestamp>` if the client said something relevant, else `none: our default`.
+- **Source:** `inputs/<file> @ <timestamp>` if the client said something relevant, or `docs/fde-notes/<file> @ point N` if the FDE relayed it, else `none: our default`.
 - **Who confirms:** a name and role from `stakeholders.md`; else `UNKNOWN owner` and tell the FDE.
-- **Status:** `DEFAULT` while the client has not confirmed. Never mark `CONFIRMED` without a client source.
+- **Status:** `DEFAULT` while the client has not confirmed. Never mark `CONFIRMED` without a client source in `inputs/` (FDE notes do not count).
 
 ## 3. Link back
 - Q row: add `D-NNNN` to "If no answer" (keep the A-id).

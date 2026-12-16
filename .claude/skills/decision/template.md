@@ -24,7 +24,7 @@ What this makes easy, what it makes hard, who is affected.
 The smallest change that undoes it. What depends on it.
 
 ## Source
-`inputs/<file> @ <timestamp>` or "none: our default"
+`inputs/<file> @ <timestamp>`, `docs/fde-notes/<file> @ point N`, or "none: our default"
 
 ## Who confirms (client side)
 Name (Role)
